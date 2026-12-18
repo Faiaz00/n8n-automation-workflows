@@ -1,0 +1,530 @@
+{
+  "name": "Clipper v2 - 2 Highlight Pipeline",
+  "nodes": [
+    {
+      "name": "Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Dedupe & Cooldown",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Cut",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Transcribe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Build Triage Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "LLM: Haiku Triage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Parse Triage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Passed Triage?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1920,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Frames",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "History: Fetch Reviews",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Build Final Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "LLM: Sonnet Final",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2880,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Parse Final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Good & Safe?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3360,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Render 9:16",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3600,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Download Preview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3840,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4560,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Download Final",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        4800,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "YouTube: Upload Short",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        5040,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Log: Approved",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5280,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Log: Rejected",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4800,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Log: Skipped (final)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3600,
+        420
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Log: Skipped (triage)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        520
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Highlight Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Email: Send Review",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4080,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Wait: Review Decision",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4320,
+        100
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Dedupe & Cooldown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe & Cooldown": {
+      "main": [
+        [
+          {
+            "node": "Worker: Cut",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker: Cut": {
+      "main": [
+        [
+          {
+            "node": "Worker: Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker: Transcribe": {
+      "main": [
+        [
+          {
+            "node": "Build Triage Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Triage Prompt": {
+      "main": [
+        [
+          {
+            "node": "LLM: Haiku Triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: Haiku Triage": {
+      "main": [
+        [
+          {
+            "node": "Parse Triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Triage": {
+      "main": [
+        [
+          {
+            "node": "Passed Triage?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passed Triage?": {
+      "main": [
+        [
+          {
+            "node": "Worker: Frames",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log: Skipped (triage)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker: Frames": {
+      "main": [
+        [
+          {
+            "node": "History: Fetch Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "History: Fetch Reviews": {
+      "main": [
+        [
+          {
+            "node": "Build Final Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Final Prompt": {
+      "main": [
+        [
+          {
+            "node": "LLM: Sonnet Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: Sonnet Final": {
+      "main": [
+        [
+          {
+            "node": "Parse Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Final": {
+      "main": [
+        [
+          {
+            "node": "Good & Safe?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Good & Safe?": {
+      "main": [
+        [
+          {
+            "node": "Worker: Render 9:16",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log: Skipped (final)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker: Render 9:16": {
+      "main": [
+        [
+          {
+            "node": "Download Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Download Final",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log: Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Final": {
+      "main": [
+        [
+          {
+            "node": "YouTube: Upload Short",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube: Upload Short": {
+      "main": [
+        [
+          {
+            "node": "Log: Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Highlight Webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Preview": {
+      "main": [
+        [
+          {
+            "node": "Email: Send Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email: Send Review": {
+      "main": [
+        [
+          {
+            "node": "Wait: Review Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait: Review Decision": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

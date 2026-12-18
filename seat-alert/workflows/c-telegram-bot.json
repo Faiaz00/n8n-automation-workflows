@@ -1,0 +1,292 @@
+{
+  "name": "Seat Alert · C · Telegram Bot",
+  "nodes": [
+    {
+      "name": "Telegram Message",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Parse Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Route Command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        320
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch Show Details",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Build Show Watch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Show Is Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Save Watch",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        80
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Send Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        416
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get My Watches",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Format Watch List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Send Watch List",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Stop My Watches",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Confirm Stopped",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Confirm Watch",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1568,
+        80
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Telegram Message": {
+      "main": [
+        [
+          {
+            "node": "Parse Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Command": {
+      "main": [
+        [
+          {
+            "node": "Route Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Command": {
+      "main": [
+        [
+          {
+            "node": "Fetch Show Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Watch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get My Watches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop My Watches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Show Details": {
+      "main": [
+        [
+          {
+            "node": "Build Show Watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Show Watch": {
+      "main": [
+        [
+          {
+            "node": "Show Is Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show Is Valid?": {
+      "main": [
+        [
+          {
+            "node": "Save Watch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Watch": {
+      "main": [
+        [
+          {
+            "node": "Confirm Watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get My Watches": {
+      "main": [
+        [
+          {
+            "node": "Format Watch List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Watch List": {
+      "main": [
+        [
+          {
+            "node": "Send Watch List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop My Watches": {
+      "main": [
+        [
+          {
+            "node": "Confirm Stopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

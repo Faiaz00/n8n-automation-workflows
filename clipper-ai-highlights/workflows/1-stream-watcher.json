@@ -1,0 +1,223 @@
+{
+  "name": "Clipper v2 - 1 Stream Watcher",
+  "nodes": [
+    {
+      "name": "Every Minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get Twitch Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fan Out Streamers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Twitch: Get Stream",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Evaluate Stream",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Should Record?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Twitch: Recent Viewer Clips",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Add Clip Count",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Start / Update Recorder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Worker: Stop Recorder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Every Minute": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Get Twitch Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Twitch Token": {
+      "main": [
+        [
+          {
+            "node": "Fan Out Streamers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fan Out Streamers": {
+      "main": [
+        [
+          {
+            "node": "Twitch: Get Stream",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitch: Get Stream": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Stream",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Stream": {
+      "main": [
+        [
+          {
+            "node": "Should Record?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Record?": {
+      "main": [
+        [
+          {
+            "node": "Twitch: Recent Viewer Clips",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Worker: Stop Recorder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitch: Recent Viewer Clips": {
+      "main": [
+        [
+          {
+            "node": "Add Clip Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Clip Count": {
+      "main": [
+        [
+          {
+            "node": "Worker: Start / Update Recorder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

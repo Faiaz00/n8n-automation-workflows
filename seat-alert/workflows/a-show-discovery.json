@@ -1,0 +1,227 @@
+{
+  "name": "Seat Alert · A · Show Discovery",
+  "nodes": [
+    {
+      "name": "Every 10 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get Active Watches",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Collect Watched Movies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch Movie",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Movie Found",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch Shows For Movie",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Normalize Shows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Only New Shows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Save New Shows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1792,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Build Bookings-Open Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Send Bookings-Open Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2240,
+        0
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Every 10 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Get Active Watches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Watches": {
+      "main": [
+        [
+          {
+            "node": "Collect Watched Movies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Watched Movies": {
+      "main": [
+        [
+          {
+            "node": "Fetch Movie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Movie": {
+      "main": [
+        [
+          {
+            "node": "Movie Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Movie Found": {
+      "main": [
+        [
+          {
+            "node": "Fetch Shows For Movie",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Shows For Movie": {
+      "main": [
+        [
+          {
+            "node": "Normalize Shows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Shows": {
+      "main": [
+        [
+          {
+            "node": "Only New Shows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only New Shows": {
+      "main": [
+        [
+          {
+            "node": "Save New Shows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save New Shows": {
+      "main": [
+        [
+          {
+            "node": "Build Bookings-Open Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Bookings-Open Alerts": {
+      "main": [
+        [
+          {
+            "node": "Send Bookings-Open Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

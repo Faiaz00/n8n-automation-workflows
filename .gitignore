@@ -1,0 +1,5 @@
+# raw exports may contain credentials, never commit them
+raw/
+*.raw.json
+.env
+.DS_Store

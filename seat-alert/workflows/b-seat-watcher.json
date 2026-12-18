@@ -1,0 +1,158 @@
+{
+  "name": "Seat Alert · B · Seat Watcher",
+  "nodes": [
+    {
+      "name": "Every 45 Seconds",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get Active Watches",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Get Known Shows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Plan Checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Fetch Seat Map",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        896,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Match Seats",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        96
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Send Seat Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Remember Alert",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        192
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Every 45 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Active Watches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Watches": {
+      "main": [
+        [
+          {
+            "node": "Get Known Shows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Known Shows": {
+      "main": [
+        [
+          {
+            "node": "Plan Checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan Checks": {
+      "main": [
+        [
+          {
+            "node": "Fetch Seat Map",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Seat Map": {
+      "main": [
+        [
+          {
+            "node": "Match Seats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Match Seats": {
+      "main": [
+        [
+          {
+            "node": "Send Seat Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Remember Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
